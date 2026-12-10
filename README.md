@@ -18,7 +18,7 @@ Either download it: click the green `Code` button at the top of this page, choos
 Or, if you have Git, clone it:
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/SmoIIy/smolly.ui-test.git
 ```
 
 Open a terminal in the project folder, the one with `docker-compose.yml` in it. Run every command below there. On Windows, use PowerShell. In VS code click `Terminal` > `New terminal`
