@@ -1,0 +1,20 @@
+:root {
+    --font-body: system-ui, sans-serif;
+    --font-heading: Georgia, serif;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --max-width: 60rem;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-primary);
+    background-color: var(--color-secondary);
+}
+
+h1,
+h2 {
+    font-family: var(--font-heading);
+}

@@ -1,0 +1,31 @@
+---
+const { fields, layout } = Astro.props;
+
+const apiPublicUrl = process.env.API_PUBLIC_URL ?? "http://localhost:3000";
+
+---
+<section class={`hero ${layout}`}>
+    {fields.image && <img src={`${apiPublicUrl}${fields.image}`} alt="" />}
+    {fields.title && <h1>{fields.title}</h1>}
+</section>
+
+<style>
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-l);
+        padding: var(--space-l) 0;
+    }
+    .hero > * {
+        flex: 1 1 20rem
+    }
+    .image-right {
+        flex-direction: row-reverse;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+</style>

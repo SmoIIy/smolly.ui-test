@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero  from '../components/Hero.astro';
+import Text  from '../components/Text.astro';
+import { getPage } from '../lib/api.js';
+
+const blocks = {
+    hero: Hero,
+    text: Text,
+};
+
+const slug = Astro.params.slug ?? 'forside';
+
+
+const data = await getPage(slug);
+if (!data) {
+    return new Response("Siden findes ikke", { status: 404 });
+}
+const { site, page } = data;
+---
+
+<Base title={page.title} site={site}>
+    {
+        page.sections.map((section) => {
+            const Block = blocks[section.type];
+            return <Block fields={section.fields} layout={section.layout} />
+        })
+    }
+</Base>

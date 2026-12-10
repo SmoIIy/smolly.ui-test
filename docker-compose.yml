@@ -1,0 +1,50 @@
+services:
+    db:
+        image: postgres:17
+        environment:
+            POSTGRES_USER: ${DB_USER}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            POSTGRES_DB: ${DB_NAME}
+        ports:
+            - "5432:5432"
+        volumes:
+            - db-data:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    api:
+        build:
+            context: .
+            dockerfile: api/Dockerfile
+        env_file: .env
+        environment:
+            DB_HOST: db
+        volumes:
+            - uploads:/app/uploads
+        depends_on:
+            db:
+                condition: service_healthy
+        ports:
+            - "3000:3000"
+        healthcheck:
+            test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/api/health"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    site:
+        build: ./site
+        environment:
+            API_URL: http://api:3000
+        depends_on:
+            api:
+                condition: service_healthy
+        ports:
+            - "4321:4321"
+
+volumes:
+    db-data:
+    uploads:

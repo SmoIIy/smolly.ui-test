@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import { getPage } from "../lib/api.js";
+
+const { site, page } = await getPage("kontakt");
+const contact = page.sections.find((section) => section.name === "kontakt");
+---
+
+<Base title={page.title} site={site}>
+    <section class="contact">
+        <div>
+            {contact.fields.title && <h1>{contact.fields.title}</h1>}
+            {contact.fields.body && <p class="body">{contact.fields.body}</p>}
+        </div>
+        <dl>
+            {
+                site.phone && (
+                    <>
+                        <dt>Telefon</dt>
+                        <dd>{site.phone}</dd>
+                    </>
+                )
+            }
+            {
+                site.email && (
+                    <>
+                        <dt>E-mail</dt>
+                        <dd>
+                            <a href={`mailto:${site.email}`}>{site.email}</a>
+                        </dd>
+                    </>
+                )
+            }
+            {
+                site.address && (
+                    <>
+                        <dt>Adresse</dt>
+                        <dd>{site.address}</dd>
+                    </>
+                )
+            }
+            {
+                site.opening_hours && (
+                    <>
+                        <dt>Åbningstider</dt>
+                        <dd class="opening-hours">{site.opening_hours}</dd>
+                    </>
+                )
+            }
+        </dl>
+    </section>
+</Base>
+
+<style>
+    .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-l);
+        padding: var(--space-l) 0;
+    }
+    .contact > * {
+        flex: 1 1 20rem;
+    }
+    .body,
+    .opening-hours {
+        white-space: pre-line;
+    }
+    dt {
+        font-weight: bold;
+    }
+    dd {
+        margin: 0 0 var(--space-m);
+    }
+    a {
+        color: var(--color-tertiary);
+    }
+</style>

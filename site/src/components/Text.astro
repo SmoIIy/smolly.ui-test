@@ -1,0 +1,15 @@
+---
+const {fields} = Astro.props;
+
+---
+
+<section class="text">
+    {fields.title && <h2>{fields.title}</h2>}
+    {fields.body && <p>{fields.body}</p>}
+</section>
+
+<style>
+    p {
+        white-space: pre-line;
+    }
+</style>

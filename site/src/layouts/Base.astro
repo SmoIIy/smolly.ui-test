@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+import "../styles/tokens.css";
+
+const {title, site} = Astro.props;
+
+const colors = `--color-primary: ${site.color_primary}; --color-secondary: ${site.color_secondary}; --color-tertiary: ${site.color_tertiary};`;
+---
+
+
+<!DOCTYPE html>
+<html lang="da" style={colors}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width", initial-scale=1 />
+        <meta name="generator" content={Astro.generator} />
+        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+        <title>{title} | {site.name}</title>
+    </head>
+    <body>
+        <header>
+            <p class="site-name">{site.name}</p>
+        </header>
+        <main>
+            <slot />
+        </main>
+        <footer>
+            <p>{site.company}</p>
+            {site.opening_hours && <p class="opening-hours">{site.opening_hours}</p>}
+            {site.phone && <p>{site.phone}</p>}
+            {site.email && <p>{site.email}</p>}
+            {site.address && <p>{site.address}</p>}
+        </footer>
+    </body>
+</html>
+
+<style>
+    header,
+    main,
+    footer {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: var(--space-m);
+    }
+
+    header {
+        border-bottom: 4px solid var(--color-tertiary);
+    }
+
+    .site-name {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        margin: 0;
+    }
+
+    footer {
+        border-top: 1px solid var(--color-primary);
+    }
+    .opening-hours {
+        white-space: pre-line;
+    }
+</style>

@@ -1,0 +1,24 @@
+{
+    "name": "api",
+    "version": "1.0.0",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "node --watch --env-file-if-exists=../.env src/index.js",
+        "start": "node src/index.js",
+        "migration": "node --env-file=../.env --input-type=module -e \"const { db } = await import('./src/db/knex.js'); console.log(await db.migrate.latest()); await db.destroy();\"",
+        "seed": "node --env-file=../.env --input-type=module -e \"const { db } = await import('./src/db/knex.js'); console.log(await db.migrate.latest()); console.log(await db.seed.run()); await db.destroy();\""
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "type": "module",
+    "dependencies": {
+        "better-auth": "^1.7.27",
+        "express": "^5.3.0",
+        "knex": "^3.3.0",
+        "multer": "^2.5.0",
+        "pg": "^8.23.1"
+    }
+}

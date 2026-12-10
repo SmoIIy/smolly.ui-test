@@ -1,0 +1,2 @@
+# The site image's build context is site/ (build: ./site in docker-compose.yml).
+node_modules
